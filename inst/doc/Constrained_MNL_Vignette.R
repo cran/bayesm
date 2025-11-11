@@ -1,4 +1,4 @@
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 library(bayesm)
 knitr::opts_chunk$set(fig.align = "center",
                       fig.height = 3.5,
@@ -44,7 +44,7 @@ V     <- nu*diag(c(rep(1,nvar-1),1))
 ndraw <- 10000
 defaultprior <- drawprior(mubar_betak, nvar, ncomp, a, nu, Amu, V, ndraw)
 
-## ---- fig.align='center', fig.height=3.5, results='hold'----------------------
+## ----fig.align='center', fig.height=3.5, results='hold'-----------------------
 # plot priors under defaults
 par(mfrow=c(1,3))
 trimhist <- -20
@@ -68,7 +68,7 @@ V     <- nu*diag(c(rep(4,nvar-1),0.1))
 ndraw <- 10000
 tightprior <- drawprior(mubar_betak, nvar, ncomp, a, nu, Amu, V, ndraw)
 
-## ---- fig.align='center', fig.height=3.5, results='hold'----------------------
+## ----fig.align='center', fig.height=3.5, results='hold'-----------------------
 # plot priors under adjusted values
 par(mfrow=c(1,3))
 trimhist <- -20
@@ -90,7 +90,7 @@ str(camera[[1]])
 str(camera[[1]]$y)
 str(as.data.frame(camera[[1]]$X))
 
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 nvar  <- 10
 mubar <- c(rep(0,nvar-1),2)
 Amu   <- 0.1 
@@ -99,16 +99,16 @@ a     <- rep(5, ncomp)
 nu    <- 25
 V     <- nu*diag(c(rep(4,nvar-1),0.1))
 
-## ---- eval = FALSE------------------------------------------------------------
-#  SignRes <- c(rep(0,nvar-1),-1)
-#  
-#  data  <- list(lgtdata=camera, p=5)
-#  prior <- list(mubar=mubar, Amu=Amu, ncomp=ncomp, a=a, nu=nu, V=V, SignRes=SignRes)
-#  mcmc  <- list(R=1e4, nprint=0)
-#  
-#  out <- rhierMnlRwMixture(Data=data, Prior=prior, Mcmc=mcmc)
+## ----eval = FALSE-------------------------------------------------------------
+# SignRes <- c(rep(0,nvar-1),-1)
+# 
+# data  <- list(lgtdata=camera, p=5)
+# prior <- list(mubar=mubar, Amu=Amu, ncomp=ncomp, a=a, nu=nu, V=V, SignRes=SignRes)
+# mcmc  <- list(R=1e4, nprint=0)
+# 
+# out <- rhierMnlRwMixture(Data=data, Prior=prior, Mcmc=mcmc)
 
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 temp <- capture.output(
           {SignRes <- c(rep(0,nvar-1),-1);
            data  <- list(lgtdata = camera, p = 5);
@@ -142,10 +142,10 @@ data0  <- list(lgtdata = camera, p = 5)
 prior0 <- list(ncomp = 5)
 mcmc0  <- list(R = 1e4, nprint = 0)
 
-## ---- eval = FALSE------------------------------------------------------------
-#  out0 <- rhierMnlRwMixture(Data = data0, Prior = prior0, Mcmc = mcmc0)
+## ----eval = FALSE-------------------------------------------------------------
+# out0 <- rhierMnlRwMixture(Data = data0, Prior = prior0, Mcmc = mcmc0)
 
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 temp <- capture.output(
           {out0 <- rhierMnlRwMixture(Data = data0, Prior = prior0, Mcmc = mcmc0)}, 
         file = NULL)

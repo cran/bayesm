@@ -1,4 +1,4 @@
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 library(bayesm)
 knitr::opts_chunk$set(fig.align = "center",
                       fig.height = 3.5,
@@ -6,15 +6,15 @@ knitr::opts_chunk$set(fig.align = "center",
                       error = FALSE,
                       message = FALSE)
 
-## ---- eval = FALSE------------------------------------------------------------
-#  mydata <- list(y = y, X = X)
-#  mymcmc <- list(R = 1e6, nprint = 0)
-#  
-#  out <- runireg(Data = mydata, Mcmc = mymcmc)
+## ----eval = FALSE-------------------------------------------------------------
+# mydata <- list(y = y, X = X)
+# mymcmc <- list(R = 1e6, nprint = 0)
+# 
+# out <- runireg(Data = mydata, Mcmc = mymcmc)
 
-## ---- eval=FALSE--------------------------------------------------------------
-#  mydata2 <- list(y, X)
-#  out <- runireg(Data = mydata2, Mcmc = mymcmc)
+## ----eval=FALSE---------------------------------------------------------------
+# mydata2 <- list(y, X)
+# out <- runireg(Data = mydata2, Mcmc = mymcmc)
 
 ## -----------------------------------------------------------------------------
 set.seed(66)
@@ -53,18 +53,18 @@ curve(nu*ssq/dchisq(x,nu), xlab = "", ylab = "", xlim = c(0,1),
 
 par(mfrow = c(1,1))
 
-## ---- eval = FALSE------------------------------------------------------------
-#  dat <- list(y = log(cheese$volume), X = model.matrix( ~ price + disp, data = cheese))
-#  out <- runireg(Data = dat, Mcmc = list(R=1e4, nprint=1e3))
+## ----eval = FALSE-------------------------------------------------------------
+# dat <- list(y = log(cheese$volume), X = model.matrix( ~ price + disp, data = cheese))
+# out <- runireg(Data = dat, Mcmc = list(R=1e4, nprint=1e3))
 
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 temp <- capture.output(
           {set.seed(1234);
            dat <- list(y = log(cheese$volume), X = model.matrix( ~ price + disp, data = cheese));
            out <- runireg(Data = dat, Mcmc = list(R=1e4, nprint=1e3))}, 
         file = NULL)
 
-## ---- fig.show = "hold"-------------------------------------------------------
+## ----fig.show = "hold"--------------------------------------------------------
 B <- 1000+1 #burn in draws to discard 
 R <- 10000
 
@@ -90,7 +90,7 @@ summary(out$betadraw)
 ## -----------------------------------------------------------------------------
 plot.bayesm.mat(out$betadraw[,2])
 
-## ---- results = "hold"--------------------------------------------------------
+## ----results = "hold"---------------------------------------------------------
 data(margarine)
 str(margarine)
 marg <- merge(margarine$choicePrice, margarine$demos, by = "hhid")
@@ -103,17 +103,17 @@ X1 <- createX(p=10, na=1, Xa=marg[,3:12], nd=NULL, Xd=NULL, base=1)
 colnames(X1) <- c(names(marg[,3:11]), "price")
 head(X1, n=10)
 
-## ---- results = "hold"--------------------------------------------------------
+## ----results = "hold"---------------------------------------------------------
 X2 <- createX(p=10, na=NULL, Xa=NULL, nd=2, Xd=as.matrix(marg[,c(13,16)]), base=1)
 print(X2[1:10,1:9]); cat("\n")
 print(X2[1:10,10:18])
 
-## ---- eval = FALSE------------------------------------------------------------
-#  X <- cbind(X1, X2[,10:ncol(X2)])
-#  out <- rmnlIndepMetrop(Data = list(y=y, X=X, p=10),
-#                         Mcmc = list(R=1e4, nprint=1e3))
+## ----eval = FALSE-------------------------------------------------------------
+# X <- cbind(X1, X2[,10:ncol(X2)])
+# out <- rmnlIndepMetrop(Data = list(y=y, X=X, p=10),
+#                        Mcmc = list(R=1e4, nprint=1e3))
 
-## ---- echo = FALSE------------------------------------------------------------
+## ----echo = FALSE-------------------------------------------------------------
 temp <- capture.output(
           {set.seed(1234);
            X <- cbind(X1, X2[,10:ncol(X2)]);
@@ -133,16 +133,16 @@ length(camera)
 str(camera[[1]])
 colnames(camera[[1]]$X)
 
-## ---- eval = FALSE------------------------------------------------------------
-#  data(margarine)
-#  chpr <- margarine$choicePrice
-#  chpr$hhid <- as.factor(chpr$hhid)
-#  N <- nlevels(chpr$hhid)
-#  dat <- vector(mode = "list", length = N)
-#  for (i in 1:N) {
-#    dat[[i]]$y <- chpr[chpr$hhid==levels(chpr$hhid)[i], "choice"]
-#    dat[[i]]$X <- createX(p=10, na=1, Xa=chpr[chpr$hhid==levels(chpr$hhid)[i],3:12], nd=NULL, Xd=NULL)
-#  }
+## ----eval = FALSE-------------------------------------------------------------
+# data(margarine)
+# chpr <- margarine$choicePrice
+# chpr$hhid <- as.factor(chpr$hhid)
+# N <- nlevels(chpr$hhid)
+# dat <- vector(mode = "list", length = N)
+# for (i in 1:N) {
+#   dat[[i]]$y <- chpr[chpr$hhid==levels(chpr$hhid)[i], "choice"]
+#   dat[[i]]$X <- createX(p=10, na=1, Xa=chpr[chpr$hhid==levels(chpr$hhid)[i],3:12], nd=NULL, Xd=NULL)
+# }
 
 ## -----------------------------------------------------------------------------
 N <- length(camera)

@@ -126,7 +126,7 @@ List clusterMix_rcpp_loop(mat const& zdraw, double cutoff, bool SILENT, int npri
     }
   }
   
-  loss.min(index);  
+  index = loss.index_min();
   vec clustera = trans(zdraw(index,span::all));
   
   // now due clustering by assigning Similarity to any (i,j) pair for which
